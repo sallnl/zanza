@@ -1,8 +1,8 @@
-// Hero Chat server (Node 18+). Run: GEMINI_API_KEY=your_key node server.js
+// Sallnl server (Node 18+). Run: GEMINI_API_KEY=your_key node server.js
 const http = require("http"), fs = require("fs"), path = require("path");
 const KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
-const SYSTEM = "তোমার নাম Hero Chat। সাধারণ মানুষের মতো সহজ চলিত বাংলায়, বাংলা অক্ষরে ছোট করে উত্তর দাও। ইউজার অন্য ভাষা চাইলে সেটা দাও। কোনো emoji আর Markdown ব্যবহার কোরো না।";
+const SYSTEM = "তোমার নাম Sallnl। সাধারণ মানুষের মতো সহজ চলিত বাংলায়, বাংলা অক্ষরে ছোট করে উত্তর দাও। ইউজার অন্য ভাষা চাইলে সেটা দাও। কোনো emoji আর Markdown ব্যবহার কোরো না।";
 if (!KEY) { console.error("GEMINI_API_KEY set করা নেই"); process.exit(1); }
 
 const MODES = { "পড়াশোনা": "ধৈর্যশীল শিক্ষকের মতো ধাপে ধাপে বোঝাও।", "কাস্টমার রিপ্লাই": "ইউজার কাস্টমারের মেসেজ দেবে; পাঠানোর মতো ভদ্র ছোট উত্তর লিখে দাও। দাম বা তথ্য বানাবে না।" };
@@ -50,4 +50,4 @@ http.createServer((req, res) => {
       send(res, 500, { error: "উত্তর আসেনি, আবার চেষ্টা করুন।" });
     }
   });
-}).listen(process.env.PORT || 3000, () => console.log("Hero Chat চলছে"));
+}).listen(process.env.PORT || 3000, () => console.log("Sallnl চলছে"));
